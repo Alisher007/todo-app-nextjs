@@ -1,0 +1,163 @@
+.
+├── .env.dev
+├── .env.dev.template
+├── .env.prod
+├── .gitignore
+├── .pre-commit-config.yaml
+├── LICENSE.md
+├── Makefile
+├── README.md
+├── backend
+│   ├── Dockerfile
+│   ├── api
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── api.py
+│   │   ├── asgi.py
+│   │   ├── celery.py
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── settings.py
+│   │   ├── tests
+│   │   │   ├── __init__.py
+│   │   │   ├── auth.http
+│   │   │   ├── conftest.py
+│   │   │   ├── factories.py
+│   │   │   ├── fixtures.py
+│   │   │   ├── test_api.py
+│   │   │   ├── test_api_2.py
+│   │   │   └── todos.http
+│   │   ├── urls.py
+│   │   └── wsgi.py
+│   ├── manage.py
+│   ├── pyproject.toml
+│   ├── requirements.txt
+│   ├── todos
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── tasks.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── uv.lock
+│   └── wait-for-it.sh
+├── biome.json
+├── data  [error opening dir]
+├── docker-compose.dev.yml
+├── docker-compose.prod.yml
+├── frontend
+│   ├── Dockerfile
+│   ├── apps
+│   │   └── web
+│   │       ├── actions
+│   │       │   ├── change-password-action.ts
+│   │       │   ├── delete-account-action.ts
+│   │       │   ├── profile-action.ts
+│   │       │   └── register-action.ts
+│   │       ├── app
+│   │       │   ├── (account)
+│   │       │   │   ├── change-password
+│   │       │   │   │   └── page.tsx
+│   │       │   │   ├── delete-account
+│   │       │   │   │   └── page.tsx
+│   │       │   │   ├── layout.tsx
+│   │       │   │   └── profile
+│   │       │   │       └── page.tsx
+│   │       │   ├── (auth)
+│   │       │   │   ├── api
+│   │       │   │   │   └── auth
+│   │       │   │   │       └── [...nextauth]
+│   │       │   │   │           └── route.ts
+│   │       │   │   ├── layout.tsx
+│   │       │   │   ├── login
+│   │       │   │   │   └── page.tsx
+│   │       │   │   └── register
+│   │       │   │       └── page.tsx
+│   │       │   ├── layout.tsx
+│   │       │   ├── page.tsx
+│   │       │   └── todos
+│   │       │       └── page.tsx
+│   │       ├── components
+│   │       │   ├── forms
+│   │       │   │   ├── change-password-form.tsx
+│   │       │   │   ├── delete-account-form.tsx
+│   │       │   │   ├── login-form.tsx
+│   │       │   │   ├── profile-form.tsx
+│   │       │   │   └── register-form.tsx
+│   │       │   ├── pages-overview.tsx
+│   │       │   └── user-session.tsx
+│   │       ├── lib
+│   │       │   ├── api.ts
+│   │       │   ├── auth.ts
+│   │       │   ├── forms.ts
+│   │       │   ├── todos.ts
+│   │       │   └── validation.ts
+│   │       ├── next-auth.d.ts
+│   │       ├── next-env.d.ts
+│   │       ├── next.config.ts
+│   │       ├── package.json
+│   │       ├── postcss.config.js
+│   │       ├── providers
+│   │       │   └── auth-provider.tsx
+│   │       ├── tailwind.config.ts
+│   │       └── tsconfig.json
+│   ├── biome.json
+│   ├── package.json
+│   ├── packages
+│   │   ├── types
+│   │   │   ├── api
+│   │   │   │   ├── Api.ts
+│   │   │   │   ├── ApiClient.ts
+│   │   │   │   ├── core
+│   │   │   │   │   ├── ApiError.ts
+│   │   │   │   │   ├── ApiRequestOptions.ts
+│   │   │   │   │   ├── ApiResult.ts
+│   │   │   │   │   ├── BaseHttpRequest.ts
+│   │   │   │   │   ├── CancelablePromise.ts
+│   │   │   │   │   ├── FetchHttpRequest.ts
+│   │   │   │   │   ├── OpenAPI.ts
+│   │   │   │   │   └── request.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── models
+│   │   │   │   │   ├── PatchedUserCurrent.ts
+│   │   │   │   │   ├── TokenObtainPair.ts
+│   │   │   │   │   ├── TokenRefresh.ts
+│   │   │   │   │   ├── UserChangePassword.ts
+│   │   │   │   │   ├── UserChangePasswordError.ts
+│   │   │   │   │   ├── UserCreate.ts
+│   │   │   │   │   ├── UserCreateError.ts
+│   │   │   │   │   ├── UserCurrent.ts
+│   │   │   │   │   └── UserCurrentError.ts
+│   │   │   │   └── services
+│   │   │   │       ├── SchemaService.ts
+│   │   │   │       ├── TokenService.ts
+│   │   │   │       └── UsersService.ts
+│   │   │   └── package.json
+│   │   └── ui
+│   │       ├── components.json
+│   │       ├── forms
+│   │       │   ├── form-footer.tsx
+│   │       │   ├── form-header.tsx
+│   │       │   ├── submit-field.tsx
+│   │       │   └── text-field.tsx
+│   │       ├── lib
+│   │       │   └── utils.ts
+│   │       ├── messages
+│   │       │   ├── error-message.tsx
+│   │       │   └── success-message.tsx
+│   │       ├── package.json
+│   │       ├── postcss.config.js
+│   │       ├── styles
+│   │       │   └── globals.css
+│   │       ├── tailwind.config.ts
+│   │       └── tsconfig.json
+│   ├── pnpm-lock.yaml
+│   └── pnpm-workspace.yaml
+├── nginx
+│   └── conf
+│       ├── certbot.conf
+│       └── default.conf
+└── structure.txt
+
+39 directories, 122 files

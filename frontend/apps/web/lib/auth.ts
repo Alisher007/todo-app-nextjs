@@ -1,3 +1,4 @@
+// frontend/apps/web/lib/auth.ts
 import { ApiError } from '@frontend/types/api'
 import type { AuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
@@ -14,6 +15,7 @@ function decodeToken(token: string): {
 }
 
 const authOptions: AuthOptions = {
+  debug: true,
   session: {
     strategy: 'jwt'
   },
@@ -22,22 +24,25 @@ const authOptions: AuthOptions = {
   },
   callbacks: {
     session: async ({ session, token }) => {
+      
       const access = decodeToken(token.access)
       const refresh = decodeToken(token.refresh)
 
       if (Date.now() / 1000 > access.exp && Date.now() / 1000 > refresh.exp) {
-        return Promise.reject({
-          error: new Error('Refresh token expired')
-        })
+        throw new Error('Refresh token expired')
       }
 
       session.user = {
         id: access.user_id,
-        username: token.username
+        username: token.username,
+      };
+      if (token?.access) {
+        session.accessToken = token.access;
       }
 
-      session.refreshToken = token.refresh
-      session.accessToken = token.access
+      if (token?.refresh) {
+        session.refreshToken = token.refresh;
+      }
 
       return session
     },
@@ -46,12 +51,13 @@ const authOptions: AuthOptions = {
         return { ...token, ...user }
       }
 
-      // Refresh token
-      if (Date.now() / 1000 > decodeToken(token.access).exp) {
+      // Refresh token logic
+      const accessDecoded = decodeToken(token.access)
+      if (Date.now() / 1000 > accessDecoded.exp) {
         const apiClient = await getApiClient()
         const res = await apiClient.token.tokenRefreshCreate({
           access: token.access,
-          refresh: token.refresh
+          refresh: token.refresh,
         })
 
         token.access = res.access
@@ -72,10 +78,12 @@ const authOptions: AuthOptions = {
       },
       async authorize(credentials) {
         if (credentials === undefined) {
+          console.log('No credentials provided');
           return null
         }
 
         try {
+          console.log('Attempting login for user:', credentials.username);
           const apiClient = await getApiClient()
           const res = await apiClient.token.tokenCreate({
             username: credentials.username,
@@ -83,6 +91,7 @@ const authOptions: AuthOptions = {
             access: '',
             refresh: ''
           })
+          console.log('Login successful, tokens received');
 
           return {
             id: decodeToken(res.access).user_id,
@@ -91,7 +100,10 @@ const authOptions: AuthOptions = {
             refresh: res.refresh
           }
         } catch (error) {
+          console.error('Login error:', error);
           if (error instanceof ApiError) {
+            console.log('API Error status:', error.status);
+            console.log('API Error body:', error.body);
             return null
           }
         }

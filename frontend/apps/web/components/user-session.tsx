@@ -1,3 +1,4 @@
+// frontend/apps/web/components/user-session.ts
 'use client'
 
 import { useSession } from 'next-auth/react'
@@ -14,7 +15,7 @@ export function UserSession() {
           className={twMerge(
             'rounded bg-white px-2 py-1.5 leading-none shadow-sm outline outline-1 outline-gray-900/10',
             session.status === 'authenticated' &&
-              'bg-green-100 text-green-800 outline-green-700/30'
+            'bg-green-100 text-green-800 outline-green-700/30'
           )}
         >
           {session.status}

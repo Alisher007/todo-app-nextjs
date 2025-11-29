@@ -1,0 +1,17 @@
+@baseUrl = http://localhost:8000/api
+
+### 1. Test JWT Token Creation (Login)
+
+# We use @name to assign a name to this request so we can reference its response later.
+# @name login
+
+POST {{baseUrl}}/token/
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin"
+}
+
+
+

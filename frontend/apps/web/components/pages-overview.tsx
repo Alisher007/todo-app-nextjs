@@ -51,6 +51,11 @@ export function PagesOverview() {
               Delete account
             </Link>
           </li>
+          <li>
+            <Link href="/todos" className="text-purple-600 underline">
+              Todos
+            </Link>
+          </li>
         </ul>
       </li>
 

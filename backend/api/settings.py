@@ -14,7 +14,7 @@ SECRET_KEY = environ.get("SECRET_KEY", get_random_secret_key())
 
 DEBUG = environ.get("DEBUG", "") == "1"
 
-ALLOWED_HOSTS = ["localhost", "api"]
+ALLOWED_HOSTS = environ.get("ALLOWED_HOSTS").split(" ")  # type: ignore
 
 WSGI_APPLICATION = "api.wsgi.application"
 
@@ -37,12 +37,15 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt",
     "drf_spectacular",
     "api",
+    "todos",
+    "corsheaders",
 ]
 
 ######################################################################
 # Middleware
 ######################################################################
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -169,3 +172,15 @@ UNFOLD = {
         ],
     },
 }
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",  # Next.js default port
+    "http://frontend:3000",
+    "http://127.0.0.1:3000",
+]
+
+CORS_ALLOW_CREDENTIALS = True
+# If using Redis on the default port
+CELERY_BROKER_URL = "redis://redis:6379/0"
+# Optional: To store task results
+CELERY_RESULT_BACKEND = "redis://redis:6379/0"

@@ -1,0 +1,70 @@
+@baseUrl = http://localhost:8000/api
+
+### Step 1: Get Token First
+# @name getToken
+POST {{baseUrl}}/token/
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin"
+}
+
+### Step 2: Store the token and use it for todos
+@accessToken = {{getToken.response.body.$.access}}
+
+### Step 3: Get All Todos
+GET {{baseUrl}}/todos/todos/
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+### Step 4: Create a New Todo
+POST {{baseUrl}}/todos/todos/
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "title": "My first todo",
+    "description": "This is a description",
+    "done": false
+}
+
+### Create Another Todo
+POST {{baseUrl}}/todos/todos/
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "title": "Complete Django project",
+    "description": "Finish the todo app with Next.js frontend",
+    "done": true
+}
+
+### Get Todo by ID (replace :id with actual todo ID)
+GET {{baseUrl}}/todos/todos/1/
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+### Update a Todo (replace :id with actual todo ID)
+PUT {{baseUrl}}/todos/todos/1/
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "title": "Updated todo title",
+    "description": "Updated description",
+    "done": true
+}
+
+### Partial Update a Todo (PATCH)
+PATCH {{baseUrl}}/todos/todos/1/
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "done": true
+}
+
+### Delete a Todo (replace :id with actual todo ID)
+DELETE {{baseUrl}}/todos/todos/1/
+Authorization: Bearer {{accessToken}}
